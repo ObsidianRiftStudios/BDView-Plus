@@ -4,7 +4,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Linux-blue?logo=linux&logoColor=white)
 ![Debian](https://img.shields.io/badge/Debian-13-A81D33?logo=debian&logoColor=white)
 ![License](https://img.shields.io/badge/License-LGPL--2.1--or--later-green)
-[![Downloads](https://img.shields.io github/downloads/ObsidianRiftStudios/BDView-Plus/total
+![Downloads](https://img.shields.io/github/downloads/ObsidianRiftStudios/BDView-Plus/total)
 
 
 **Blu-ray and Ultra HD disc analyzer for Linux.**
