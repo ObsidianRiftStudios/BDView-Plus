@@ -6,6 +6,7 @@
 ![License](https://img.shields.io/badge/License-LGPL--2.1--or--later-green)
 [![Downloads](https://shields.io)](https://github.com)
 
+
 **Blu-ray and Ultra HD disc analyzer for Linux.**
 
 By [Obsidian Rift Studios](https://github.com/ObsidianRiftStudios)
