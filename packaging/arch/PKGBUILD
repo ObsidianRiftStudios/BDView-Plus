@@ -1,0 +1,56 @@
+# Maintainer: Obsidian Rift Studios <support@obsidianrift.net>
+# Arch Linux package of BDView+. Build it with packaging/build-arch.sh, which creates the two
+# source archives and sets pkgver from Cargo.toml.
+pkgname=bdview-plus
+pkgver=1.0.3
+pkgrel=1
+pkgdesc='Blu-ray and Ultra HD disc analyzer'
+arch=('x86_64')
+url='https://github.com/ObsidianRiftStudios/BDView-Plus'
+license=('LGPL-2.1-or-later')
+# The window system and OpenGL libraries are loaded at run time.
+depends=('gcc-libs' 'glibc' 'hicolor-icon-theme' 'libglvnd' 'libx11' 'libxcursor' 'libxi'
+         'libxkbcommon' 'libxkbcommon-x11' 'libxrandr' 'wayland')
+makedepends=('cargo' 'imagemagick')
+optdepends=('libbluray: read protected discs'
+            'mpv: video preview'
+            'xdg-desktop-portal: file dialogs'
+            'curl: update check')
+conflicts=('tuxinfo')
+options=('!debug' '!lto')
+source=("$pkgname-$pkgver.tar.gz" "$pkgname-$pkgver-vendor.tar.gz")
+sha256sums=('SKIP' 'SKIP')
+
+prepare() {
+    cd "$pkgname-$pkgver"
+    cp -r ../vendor .
+    mkdir -p .cargo
+    cat > .cargo/config.toml <<CFG
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+CFG
+}
+
+build() {
+    cd "$pkgname-$pkgver"
+    cargo build --release --offline --locked
+}
+
+check() {
+    cd "$pkgname-$pkgver"
+    # saved_scan_reports_the_same needs sample discs that only exist on a developer machine.
+    cargo test --release --offline --locked -- --skip saved_scan_reports_the_same
+}
+
+package() {
+    cd "$pkgname-$pkgver"
+    install -Dm755 target/release/$pkgname "$pkgdir/usr/bin/$pkgname"
+    packaging/make-icons.sh "$pkgdir/usr/share/icons/hicolor"
+    mkdir -p "$pkgdir/usr/share/applications"
+    sed "s|@BIN@|$pkgname|" packaging/$pkgname.desktop > "$pkgdir/usr/share/applications/$pkgname.desktop"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+}

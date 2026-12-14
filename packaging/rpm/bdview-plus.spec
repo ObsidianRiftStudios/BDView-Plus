@@ -5,7 +5,7 @@
 %global debug_package %{nil}
 
 Name:           bdview-plus
-Version:        %{?pkg_version}%{!?pkg_version:1.0.2}
+Version:        %{?pkg_version}%{!?pkg_version:1.0.3}
 Release:        1%{?dist}
 Summary:        Blu-ray and Ultra HD disc analyzer
 
@@ -87,6 +87,9 @@ sed 's|@BIN@|%{name}|' packaging/%{name}.desktop > %{buildroot}%{_datadir}/appli
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sun Dec 13 2026 Obsidian Rift Studios <support@obsidianrift.net> - 1.0.3-1
+- Load libbluray.so.4, as shipped by Arch Linux
+
 * Sun Dec 13 2026 Obsidian Rift Studios <support@obsidianrift.net> - 1.0.2-1
 - New logo
 

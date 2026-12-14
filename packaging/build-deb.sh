@@ -25,8 +25,8 @@ Priority: optional
 Architecture: $ARCH
 Installed-Size: $SIZE
 Maintainer: ${DEB_MAINTAINER:-Obsidian Rift Studios <support@obsidianrift.net>}
-Depends: libc6, libgcc-s1, libgl1, libegl1, libxkbcommon0, libx11-6, libxcursor1, libxi6, libxrandr2, libwayland-client0
-Recommends: libmpv2, libbluray2, xdg-desktop-portal
+Depends: libc6, libgcc-s1, libgl1, libegl1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxrandr2, libwayland-client0, libwayland-cursor0, libwayland-egl1
+Recommends: libmpv2, libbluray2 | libbluray3, xdg-desktop-portal
 Conflicts: tuxinfo
 Replaces: tuxinfo
 Description: Blu-ray and Ultra HD disc analyzer

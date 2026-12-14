@@ -1,6 +1,6 @@
 [package]
 name = "bdview-plus"
-version = "1.0.2"
+version = "1.0.3"
 edition = "2021"
 description = "BDView+: Blu-ray disc analysis tool, LGPL-2.1"
 license = "LGPL-2.1-or-later"

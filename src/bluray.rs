@@ -30,7 +30,7 @@ mod sys {
     pub unsafe fn sym(h: *mut c_void, name: *const c_char) -> *mut c_void {
         dlsym(h, name)
     }
-    pub const NAMES: &[&str] = &["libbluray.so.2", "libbluray.so.3", "libbluray.so", "libbluray.2.dylib", "libbluray.dylib"];
+    pub const NAMES: &[&str] = &["libbluray.so.2", "libbluray.so.3", "libbluray.so.4", "libbluray.so", "libbluray.2.dylib", "libbluray.dylib"];
 }
 #[cfg(windows)]
 mod sys {
