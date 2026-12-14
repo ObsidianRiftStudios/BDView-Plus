@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build a .deb package of BDView+ (needs only cargo and dpkg-deb).
-#   packaging/build-deb.sh          -> target/bdview-plus_<version>_<arch>.deb
-# Install with:  sudo apt install ./target/bdview-plus_*.deb
+#   packaging/build-deb.sh          -> releases/debian/bdview-plus_<version>_<arch>.deb
+# Install with:  sudo apt install ./releases/debian/bdview-plus_*.deb
 set -e
 cd "$(dirname "$0")/.."
 VERSION=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -n1)
@@ -49,4 +49,6 @@ exit 0
 POST
 chmod 755 "$ROOT/DEBIAN/postinst"
 dpkg-deb --root-owner-group --build "$ROOT" "target/bdview-plus_${VERSION}_${ARCH}.deb"
-echo "built target/bdview-plus_${VERSION}_${ARCH}.deb"
+mkdir -p releases/debian
+cp "target/bdview-plus_${VERSION}_${ARCH}.deb" releases/debian/
+echo "built releases/debian/bdview-plus_${VERSION}_${ARCH}.deb"

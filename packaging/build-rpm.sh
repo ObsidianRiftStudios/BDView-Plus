@@ -1,10 +1,10 @@
 #!/bin/sh
 # Build .rpm and .src.rpm packages of BDView+ for UltramarineOS / Fedora.
-#   packaging/build-rpm.sh          -> target/rpm/fc45/  (Ultramarine 45)
-#   packaging/build-rpm.sh 44       -> target/rpm/fc44/  (Ultramarine 44)
+#   packaging/build-rpm.sh          -> releases/fedora/  (Ultramarine 45)
+#   packaging/build-rpm.sh 44       -> releases/fedora/  (Ultramarine 44)
 # Needs cargo (to collect the crates) and docker or podman. The package is built in a clean
 # Fedora container of the chosen release, so it can be built on any distribution.
-# Install with:  sudo dnf install ./target/rpm/fc45/bdview-plus-*.x86_64.rpm
+# Install with:  sudo dnf install ./releases/fedora/bdview-plus-*.fc45.x86_64.rpm
 set -e
 cd "$(dirname "$0")/.."
 RELEASE=${1:-45}
@@ -12,9 +12,11 @@ VERSION=$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -n1)
 NAME=bdview-plus-$VERSION
 ENGINE=${ENGINE:-$(command -v podman || command -v docker)} || { echo "docker or podman is needed" >&2; exit 1; }
 
-OUT=$PWD/target/rpm/fc$RELEASE
+OUT=$PWD/releases/fedora
 WORK=$PWD/target/rpm/work
-rm -rf "$OUT" "$WORK"
+rm -rf "$WORK"
+# replace only this release's packages
+rm -f "$OUT"/*.fc"$RELEASE".*rpm
 mkdir -p "$OUT" "$WORK/$NAME"
 
 # Source archive: the tracked and not yet committed files, as they are in the working tree.
@@ -33,8 +35,8 @@ cp packaging/rpm/bdview-plus.spec "$WORK/"
         --define "_sourcedir /src" --define "pkg_version $VERSION"
     cp /tmp/rpm/RPMS/*/*.rpm /tmp/rpm/SRPMS/*.rpm /out/
     # rootless podman already maps container root to the calling user
-    [ -e /run/.containerenv ] || chown "$OWNER" /out/*.rpm
+    [ -e /run/.containerenv ] || chown "$OWNER" /out/*.fc*.rpm
 '
 rm -rf "$WORK"
 echo "built:"
-ls "$OUT"/*.rpm
+ls "$OUT"/*.fc"$RELEASE".*rpm

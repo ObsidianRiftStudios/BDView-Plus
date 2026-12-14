@@ -5,7 +5,7 @@
 %global debug_package %{nil}
 
 Name:           bdview-plus
-Version:        %{?pkg_version}%{!?pkg_version:1.0.0}
+Version:        %{?pkg_version}%{!?pkg_version:1.0.1}
 Release:        1%{?dist}
 Summary:        Blu-ray and Ultra HD disc analyzer
 
@@ -89,5 +89,8 @@ sed 's|@BIN@|%{name}|' packaging/%{name}.desktop > %{buildroot}%{_datadir}/appli
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sun Dec 13 2026 Obsidian Rift Studios <support@obsidianrift.net> - 1.0.1-1
+- Load libbluray.so.3, as shipped by Fedora 44 and 45
+
 * Sun Dec 13 2026 Obsidian Rift Studios <support@obsidianrift.net> - 1.0.0-1
 - First RPM release for UltramarineOS and Fedora
