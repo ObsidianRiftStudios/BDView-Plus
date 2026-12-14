@@ -51,4 +51,6 @@ chmod 755 "$ROOT/DEBIAN/postinst"
 dpkg-deb --root-owner-group --build "$ROOT" "target/bdview-plus_${VERSION}_${ARCH}.deb"
 mkdir -p releases/debian
 cp "target/bdview-plus_${VERSION}_${ARCH}.deb" releases/debian/
+# the checksum names the file only, so "sha256sum -c" works wherever the two files are downloaded
+(cd releases/debian && sha256sum "bdview-plus_${VERSION}_${ARCH}.deb" > "bdview-plus_${VERSION}_${ARCH}.deb.sha256")
 echo "built releases/debian/bdview-plus_${VERSION}_${ARCH}.deb"

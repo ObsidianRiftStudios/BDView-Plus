@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build .rpm and .src.rpm packages of BDView+ for UltramarineOS / Fedora.
+# Build an .rpm package of BDView+ for UltramarineOS / Fedora, with its SHA-256 file.
 #   packaging/build-rpm.sh          -> releases/fedora/  (Ultramarine 45)
 #   packaging/build-rpm.sh 44       -> releases/fedora/  (Ultramarine 44)
 # Needs cargo (to collect the crates) and docker or podman. The package is built in a clean
@@ -16,7 +16,7 @@ OUT=$PWD/releases/fedora
 WORK=$PWD/target/rpm/work
 rm -rf "$WORK"
 # replace only this release's packages
-rm -f "$OUT"/*.fc"$RELEASE".*rpm
+rm -f "$OUT"/*.fc"$RELEASE".*rpm*
 mkdir -p "$OUT" "$WORK/$NAME"
 
 # Source archive: the tracked and not yet committed files, as they are in the working tree.
@@ -31,12 +31,14 @@ cp packaging/rpm/bdview-plus.spec "$WORK/"
     -e VERSION="$VERSION" -e OWNER="$(id -u):$(id -g)" "registry.fedoraproject.org/fedora:$RELEASE" sh -ec '
     dnf -y -q install rpm-build "dnf-command(builddep)" >/dev/null
     dnf -y -q builddep /src/bdview-plus.spec >/dev/null
-    rpmbuild -ba /src/bdview-plus.spec --define "_topdir /tmp/rpm" \
+    rpmbuild -bb /src/bdview-plus.spec --define "_topdir /tmp/rpm" \
         --define "_sourcedir /src" --define "pkg_version $VERSION"
-    cp /tmp/rpm/RPMS/*/*.rpm /tmp/rpm/SRPMS/*.rpm /out/
+    cp /tmp/rpm/RPMS/*/*.rpm /out/
     # rootless podman already maps container root to the calling user
     [ -e /run/.containerenv ] || chown "$OWNER" /out/*.fc*.rpm
 '
 rm -rf "$WORK"
+# checksums name the file only, so "sha256sum -c" works wherever the two files are downloaded
+(cd "$OUT" && for p in *.fc"$RELEASE".*.rpm; do sha256sum "$p" > "$p.sha256"; done)
 echo "built:"
-ls "$OUT"/*.fc"$RELEASE".*rpm
+ls "$OUT"/*.fc"$RELEASE".*rpm*
