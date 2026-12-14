@@ -49,13 +49,13 @@ Download the latest package for your system from the
 Debian:
 
 ```
-sudo apt install ./bdview-plus_1.0.1_amd64.deb
+sudo apt install ./bdview-plus_1.0.2_amd64.deb
 ```
 
 UltramarineOS 45 / Fedora 45:
 
 ```
-sudo dnf install ./bdview-plus-1.0.1-1.fc45.x86_64.rpm
+sudo dnf install ./bdview-plus-1.0.2-1.fc45.x86_64.rpm
 ```
 
 BDView+ then appears in your application menu, or you can start it with `bdview-plus --gui`.
@@ -118,7 +118,7 @@ cargo build --release
 ./target/release/bdview-plus
 ```
 
-To make a `.deb` package:
+To make a `.deb` package (needs ImageMagick for the icons):
 
 ```
 packaging/build-deb.sh

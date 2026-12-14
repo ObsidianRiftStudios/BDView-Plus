@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build a .deb package of BDView+ (needs only cargo and dpkg-deb).
+# Build a .deb package of BDView+ (needs cargo, dpkg-deb and ImageMagick).
 #   packaging/build-deb.sh          -> releases/debian/bdview-plus_<version>_<arch>.deb
 # Install with:  sudo apt install ./releases/debian/bdview-plus_*.deb
 set -e
@@ -11,10 +11,7 @@ ROOT=target/deb/bdview-plus_${VERSION}_${ARCH}
 rm -rf "$ROOT"
 mkdir -p "$ROOT/DEBIAN" "$ROOT/usr/bin" "$ROOT/usr/share/applications" "$ROOT/usr/share/doc/bdview-plus"
 install -m 755 target/release/bdview-plus "$ROOT/usr/bin/bdview-plus"
-for s in 16 32 48 64 128 256 512; do
-    mkdir -p "$ROOT/usr/share/icons/hicolor/${s}x${s}/apps"
-    install -m 644 "packaging/icons/bdview-plus-$s.png" "$ROOT/usr/share/icons/hicolor/${s}x${s}/apps/bdview-plus.png"
-done
+packaging/make-icons.sh "$ROOT/usr/share/icons/hicolor"
 sed "s|@BIN@|bdview-plus|" packaging/bdview-plus.desktop > "$ROOT/usr/share/applications/bdview-plus.desktop"
 chmod 644 "$ROOT/usr/share/applications/bdview-plus.desktop"
 install -m 644 LICENSE "$ROOT/usr/share/doc/bdview-plus/copyright"

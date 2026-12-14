@@ -1565,8 +1565,7 @@ impl eframe::App for App {
             let logo = self
                 .logo
                 .get_or_insert_with(|| {
-                    let icon =
-                        eframe::icon_data::from_png_bytes(include_bytes!("../packaging/icons/bdview-plus-256.png")).unwrap_or_default();
+                    let icon = logo_icon(512);
                     let img = egui::ColorImage::from_rgba_unmultiplied([icon.width as usize, icon.height as usize], &icon.rgba);
                     ctx.load_texture("bdview-plus-logo", img, egui::TextureOptions::LINEAR)
                 })
@@ -1587,7 +1586,7 @@ impl eframe::App for App {
                     ui.add_space(8.0);
                 };
                 ui.spacing_mut().item_spacing.y = 6.0;
-                const LOGO: f32 = 104.0;
+                const LOGO: f32 = 180.0;
                 const PAD: f32 = 16.0;
                 ui.horizontal_top(|ui| {
                     let text_w = (ui.available_width() - LOGO - PAD - ui.spacing().item_spacing.x * 2.0).max(0.0);
@@ -2097,6 +2096,19 @@ fn default_source() -> Option<String> {
     }
 }
 
+/// The program's logo, built into the executable.
+const LOGO_PNG: &[u8] = include_bytes!("../assets/bdview-plus.png");
+
+/// The logo scaled down to fit in `side` pixels, for window icons and the About window.
+fn logo_icon(side: u32) -> egui::IconData {
+    let Ok(img) = image::load_from_memory(LOGO_PNG) else {
+        return egui::IconData::default();
+    };
+    let img = img.thumbnail(side, side).into_rgba8();
+    let (width, height) = img.dimensions();
+    egui::IconData { rgba: img.into_raw(), width, height }
+}
+
 pub fn run(initial: Option<String>) {
     let sh: Sh = Arc::new(Mutex::new(Shared::default()));
     let cancel = Arc::new(AtomicBool::new(false));
@@ -2107,7 +2119,7 @@ pub fn run(initial: Option<String>) {
         viewport: egui::ViewportBuilder::default()
             .with_title("BDView+")
             .with_app_id("bdview-plus")
-            .with_icon(eframe::icon_data::from_png_bytes(include_bytes!("../packaging/icons/bdview-plus-256.png")).unwrap_or_default())
+            .with_icon(logo_icon(256))
             .with_inner_size([900.0, 960.0])
             .with_min_inner_size([560.0, 460.0])
             .with_drag_and_drop(true),

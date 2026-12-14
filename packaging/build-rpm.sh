@@ -15,12 +15,13 @@ ENGINE=${ENGINE:-$(command -v podman || command -v docker)} || { echo "docker or
 OUT=$PWD/releases/fedora
 WORK=$PWD/target/rpm/work
 rm -rf "$WORK"
-# replace only this release's packages
-rm -f "$OUT"/*.fc"$RELEASE".*rpm*
+# replace only this version's packages for this Fedora release
+rm -f "$OUT"/*-"$VERSION"-*.fc"$RELEASE".*rpm*
 mkdir -p "$OUT" "$WORK/$NAME"
 
 # Source archive: the tracked and not yet committed files, as they are in the working tree.
-git ls-files -z --cached --others --exclude-standard | xargs -0 cp --parents -t "$WORK/$NAME"
+git ls-files -z --cached --others --exclude-standard |
+    xargs -0 sh -c 'for f; do if [ -e "$f" ]; then cp --parents "$f" "$0"; fi; done' "$WORK/$NAME"
 tar -C "$WORK" -czf "$WORK/$NAME.tar.gz" "$NAME"
 # Crates, so that rpmbuild (and mock or Koji) needs no network.
 cargo vendor --locked --quiet "$WORK/vendor" >/dev/null

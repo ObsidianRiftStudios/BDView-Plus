@@ -5,7 +5,7 @@
 %global debug_package %{nil}
 
 Name:           bdview-plus
-Version:        %{?pkg_version}%{!?pkg_version:1.0.1}
+Version:        %{?pkg_version}%{!?pkg_version:1.0.2}
 Release:        1%{?dist}
 Summary:        Blu-ray and Ultra HD disc analyzer
 
@@ -18,6 +18,7 @@ BuildRequires:  cargo
 BuildRequires:  rust
 BuildRequires:  gcc
 BuildRequires:  desktop-file-utils
+BuildRequires:  ImageMagick
 
 # The window system and OpenGL libraries are loaded at run time, so RPM cannot find them by itself.
 Requires:       libglvnd-glx%{?_isa}
@@ -74,10 +75,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/%{name}.desktop
 
 %install
 install -Dpm 755 target/release/%{name} %{buildroot}%{_bindir}/%{name}
-for s in 16 24 32 48 64 96 128 256 512; do
-    install -Dpm 644 packaging/icons/%{name}-$s.png \
-        %{buildroot}%{_datadir}/icons/hicolor/${s}x${s}/apps/%{name}.png
-done
+packaging/make-icons.sh %{buildroot}%{_datadir}/icons/hicolor
 mkdir -p %{buildroot}%{_datadir}/applications
 sed 's|@BIN@|%{name}|' packaging/%{name}.desktop > %{buildroot}%{_datadir}/applications/%{name}.desktop
 
@@ -89,6 +87,9 @@ sed 's|@BIN@|%{name}|' packaging/%{name}.desktop > %{buildroot}%{_datadir}/appli
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 
 %changelog
+* Sun Dec 13 2026 Obsidian Rift Studios <support@obsidianrift.net> - 1.0.2-1
+- New logo
+
 * Sun Dec 13 2026 Obsidian Rift Studios <support@obsidianrift.net> - 1.0.1-1
 - Load libbluray.so.3, as shipped by Fedora 44 and 45
 
