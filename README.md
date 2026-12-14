@@ -43,10 +43,19 @@ BDView+ is written in Rust and is based on [BDInfo](https://github.com/UniqProje
 
 ## Installing
 
-Download the latest `.deb` from the [Releases](https://github.com/ObsidianRiftStudios/BDView-Plus/releases) page and install it:
+Download the latest package for your system from the
+[Releases](https://github.com/ObsidianRiftStudios/BDView-Plus/releases) page and install it.
+
+Debian:
 
 ```
-sudo apt install ./bdview-plus_1.0.0_amd64.deb
+sudo apt install ./bdview-plus_1.0.1_amd64.deb
+```
+
+UltramarineOS 45 / Fedora 45:
+
+```
+sudo dnf install ./bdview-plus-1.0.1-1.fc45.x86_64.rpm
 ```
 
 BDView+ then appears in your application menu, or you can start it with `bdview-plus --gui`.
@@ -115,7 +124,15 @@ To make a `.deb` package:
 packaging/build-deb.sh
 ```
 
-The finished package is written to `target/`.
+The finished package is written to `releases/debian/`.
+
+To make an `.rpm` package (needs Podman or Docker; it builds inside a Fedora container):
+
+```
+packaging/build-rpm.sh
+```
+
+The finished packages are written to `releases/fedora/`.
 
 ## Support
 
